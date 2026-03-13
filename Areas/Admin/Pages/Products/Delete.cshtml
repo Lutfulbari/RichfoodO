@@ -1,0 +1,17 @@
+@page "{id:int}"
+@model Richfood.Areas.Admin.Pages.Products.DeleteModel
+@{
+    ViewData["Title"] = "Delete Product";
+}
+
+<h2>Delete Product</h2>
+<div>
+    <h4>@Model.Product.Name</h4>
+    <p>@Model.Product.Description</p>
+    <p>Price: @Model.Product.Price.ToString("C")</p>
+</div>
+<form method="post">
+    <input type="hidden" asp-for="Product.Id" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

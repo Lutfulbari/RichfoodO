@@ -1,0 +1,38 @@
+@page
+@model Richfood.Pages.CheckoutModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h2>Checkout</h2>
+<p>This page requires authentication. Fill delivery details and select a payment method.</p>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Full name</label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Address</label>
+        <textarea asp-for="Address" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Payment Method</label>
+        <div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" asp-for="SelectedPaymentMethod" value="CashOnDelivery" checked />
+                <label class="form-check-label">Cash on Delivery</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" asp-for="SelectedPaymentMethod" value="bKash" />
+                <label class="form-check-label">bKash (mobile payment)</label>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Place Order</button>
+</form>

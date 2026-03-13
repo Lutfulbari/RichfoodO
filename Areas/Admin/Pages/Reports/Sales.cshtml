@@ -1,0 +1,33 @@
+@page
+@model Richfood.Areas.Admin.Pages.Reports.SalesModel
+@{
+    ViewData["Title"] = "Sales Report";
+}
+
+<h2>Sales Report</h2>
+<form method="get">
+    <div class="row">
+        <div class="col-md-3">
+            <input type="date" asp-for="FromDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <input type="date" asp-for="ToDate" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary" type="submit">Run</button>
+        </div>
+    </div>
+</form>
+
+@if (Model.Results != null)
+{
+    <table class="table mt-3">
+        <thead><tr><th>Date</th><th>TotalSales</th></tr></thead>
+        <tbody>
+        @foreach (var r in Model.Results)
+        {
+            <tr><td>@r.Date.ToShortDateString()</td><td>@r.TotalSales.ToString("C")</td></tr>
+        }
+        </tbody>
+    </table>
+}

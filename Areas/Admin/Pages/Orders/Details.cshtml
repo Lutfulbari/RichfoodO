@@ -1,0 +1,41 @@
+@page "{id:int}"
+@model Richfood.Areas.Admin.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<h2>Order #@Model.Order.Id</h2>
+<p>User: @Model.Order.ApplicationUser?.Email</p>
+<p>Total: @Model.Order.Total.ToString("C")</p>
+<p>Payment: @Model.Order.PaymentMethod</p>
+<p>Status: @Model.Order.Status</p>
+
+<h4>Items</h4>
+<table class="table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit</th></tr></thead>
+    <tbody>
+    @foreach (var it in Model.Order.Items)
+    {
+        <tr>
+            <td>@it.Product?.Name</td>
+            <td>@it.Quantity</td>
+            <td>@it.UnitPrice.ToString("C")</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="Order.Status" class="form-select">
+            <option>Pending</option>
+            <option>Processing</option>
+            <option>Shipped</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+        </select>
+    </div>
+    <button class="btn btn-primary" type="submit">Update</button>
+    <a asp-page="Index" class="btn btn-secondary">Back</a>
+</form>

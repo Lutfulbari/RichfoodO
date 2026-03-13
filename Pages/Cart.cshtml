@@ -1,0 +1,31 @@
+@page
+@model Richfood.Pages.CartModel
+@{
+    ViewData["Title"] = "Shopping Cart";
+}
+
+<h2>Your Cart</h2>
+<div id="cartArea">
+    <!-- Simple server render using JS fetch -->
+</div>
+
+@section Scripts{
+    <script>
+        async function loadCart(){
+            let res = await fetch('?handler=Items');
+            let items = await res.json();
+            const area = document.getElementById('cartArea');
+            if(!items || items.length === 0){
+                area.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+            let html = '<table class="table"><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th></th></tr></thead><tbody>';
+            items.forEach(i => {
+                html += `<tr><td>${i.productName}</td><td>${i.quantity}</td><td>${i.unitPrice.toFixed(2)}</td><td><form method="post" action="?handler=Remove"><input type="hidden" name="productId" value="${i.productId}" /><button class="btn btn-sm btn-danger">Remove</button></form></td></tr>`;
+            });
+            html += '</tbody></table>';
+            area.innerHTML = html;
+        }
+        loadCart();
+    </script>
+}

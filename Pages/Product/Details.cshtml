@@ -1,0 +1,24 @@
+@page "{id:int}"
+@model Richfood.Pages.Product.DetailsModel
+@{
+    ViewData["Title"] = Model.Product?.Name;
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="@Model.Product.ImageUrl" class="img-fluid" alt="@Model.Product.Name" />
+    </div>
+    <div class="col-md-6">
+        <h2>@Model.Product.Name</h2>
+        <p>@Model.Product.Description</p>
+        <h4>@Model.Product.Price.ToString("C")</h4>
+        <form method="post" asp-page-handler="AddToCart">
+            <input type="hidden" name="productId" value="@Model.Product.Id" />
+            <div class="mb-3">
+                <label>Quantity</label>
+                <input type="number" name="quantity" value="1" min="1" class="form-control" />
+            </div>
+            <button class="btn btn-success" type="submit">Add to Cart</button>
+        </form>
+    </div>
+</div>
